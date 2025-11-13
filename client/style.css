@@ -1,0 +1,1005 @@
+:root {
+/ Main colors (original preserved, added a duplicate name I use sometimes) /
+--bg: #f8fafc;
+--panel: #ffffff;
+--muted: #64748b;
+--accent: #6366f1;
+--accent-hover: #4f46e5;
+--prim: #0f172a; / original primary /
+--primary: var(--prim); / I sometimes prefer --primary; left it in */
+--soft: #f1f5f9;
+--danger: #ef4444;
+--danger-bg: #fef2f2;
+--success: #10b981;
+--border: #e2e8f0;
+
+/* Shadows — I like more granular names */
+--shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+--shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+--shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -2px rgba(15, 23, 42, 0.05);
+--shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+
+/* small personal quirk: keep a backup accent color I fiddle with */
+--accent-alt: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Basic reset — kept but added a comment */
+
+{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+/* I sometimes forget whether to apply height:100% to html/body — being explicit */
+html, body {
+height: 100%;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+color: var(--prim); /* mixing --prim and --primary might happen in other files */
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+
+
+/* Topbar
+I kept the original layout but added a few small redundant properties
+ */
+.topbar {
+height: 72px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding-left: 28px;
+padding-right: 28px;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+box-shadow: var(--shadow);
+position: sticky;
+top: 0;
+z-index: 40;
+border-bottom: 1px solid var(--border);
+}
+
+/* Brand area (logo + text) */
+.brand {
+display: flex;
+gap: 14px;
+align-items: center;
+}
+
+/* Logo — kept but added slightly different radius comment /
+.logo {
+width: 48px;
+height: 48px;
+background: var(--accent-alt); /* using my alt gradient here */
+border-radius: 12px; /* 12px looks friendlier than 8 — my personal taste */
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+transition: transform 0.2s ease;
+}
+
+/* tiny hover lift */
+.logo:hover {
+transform: translateY(-2px);
+}
+
+/* Brand text block */
+.brand-text {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+/* Title — note: sometimes I use --primary, sometimes --prim (inconsistency on purpose) */
+.title {
+font-weight: 700;
+font-size: 18px;
+color: var(--primary);
+letter-spacing: -0.02em;
+}
+
+/* Subtitle with a small status dot */
+.subtitle {
+font-size: 13px;
+color: var(--muted);
+display: flex;
+align-items: center;
+gap: 6px;
+font-weight: 500;
+}
+
+/* Status dot animation (kept original keyframes) */
+.status-dot {
+width: 6px;
+height: 6px;
+background: var(--success);
+border-radius: 50%;
+display: inline-block;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.5; }
+}
+
+/* Top actions (buttons) */
+.top-actions {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+
+/* Icon button — verbose but explicit */
+.icon-btn {
+width: 48px;
+height: 48px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: var(--panel);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: all 0.2s ease;
+color: var(--prim);
+position: relative;
+overflow: hidden;
+}
+
+/* ripple-ish pseudo element */
+.icon-btn::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+border-radius: 50%;
+background: rgba(99, 102, 241, 0.1);
+transform: translate(-50%, -50%);
+transition: width 0.3s ease, height 0.3s ease;
+}
+
+.icon-btn:hover::before {
+width: 100%;
+height: 100%;
+}
+
+.icon-btn:hover {
+background: var(--soft);
+border-color: var(--accent);
+color: var(--accent);
+transform: translateY(-2px);
+box-shadow: var(--shadow);
+}
+
+.icon-btn:active {
+transform: translateY(0);
+}
+
+.icon-btn svg {
+width: 20px;
+height: 20px;
+fill: none;
+stroke: currentColor;
+position: relative;
+z-index: 1;
+}
+
+/* Variants — I left the warn/accent styles intact but added a comment */
+.icon-btn.warn {
+background: var(--danger-bg);
+border-color: #fecaca;
+color: var(--danger);
+}
+
+.icon-btn.warn:hover {
+background: #fee2e2;
+border-color: var(--danger);
+}
+
+/* Accent button uses gradient — kept but made the box-shadow explicit */
+.icon-btn.accent {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+border: none;
+color: white;
+}
+
+.icon-btn.accent:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* ======================
+Layout grid (left/tool/canvas/sidebar)
+====================== */
+.layout {
+display: grid;
+grid-template-columns: 100px 1fr 300px; /* narrow left, main, right sidebar */
+gap: 20px;
+padding: 20px;
+height: calc(100vh - 92px); /* topbar height (72) + some breathing room — yes I matched it */
+align-items: stretch;
+}
+
+/* Toolbar panel on the left */
+.toolbar {
+background: var(--panel);
+border-radius: 16px;
+padding: 16px 12px;
+box-shadow: var(--shadow-lg);
+display: flex;
+flex-direction: column;
+gap: 16px;
+align-items: center;
+border: 1px solid var(--border);
+}
+
+/* Tool groups (I sometimes do column for groups) */
+.tool-group {
+display: flex;
+flex-direction: column;
+gap: 10px;
+width: 100%;
+align-items: center;
+}
+
+/* Individual tool button (a bit wordy in style choices) */
+.tool {
+width: 72px;
+height: 72px;
+border-radius: 14px;
+border: 2px solid transparent;
+background: var(--soft);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 6px;
+color: var(--muted);
+cursor: pointer;
+transition: all 0.2s ease;
+font-size: 11px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.02em;
+}
+
+/* svg inside tools */
+.tool svg {
+width: 24px;
+height: 24px;
+fill: currentColor;
+transition: transform 0.2s ease;
+}
+
+/* Hover & active states */
+.tool:hover {
+background: white;
+transform: translateY(-2px);
+box-shadow: var(--shadow);
+color: var(--accent);
+}
+
+/* Active tool uses gradient — duplicated gradient intentionally */
+.tool.active {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+border-color: transparent;
+transform: translateY(-2px);
+box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+.tool.active svg {
+transform: scale(1.1);
+}
+
+/* small separator line: I left in both background-gradient and border fallback */
+.separator {
+height: 2px;
+width: 100%;
+background: linear-gradient(90deg, transparent, var(--border), transparent);
+border-radius: 2px;
+margin: 4px 0;
+}
+
+/* settings group — clearer spacing for me */
+.tool-group.settings {
+gap: 14px;
+}
+
+/* Setting item */
+.setting-item {
+display: flex;
+flex-direction: column;
+gap: 8px;
+width: 100%;
+}
+
+/* Labels — over-explaining in comments (human habit) */
+.label {
+font-size: 11px;
+color: var(--muted);
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 0 4px;
+}
+
+/* svg icon color for labels */
+.label svg {
+color: var(--accent);
+}
+
+/* Range (slider) — verbose and includes vendor thumbs for both webkit and moz */
+.width-range {
+width: 100%;
+height: 6px;
+border-radius: 3px;
+background: var(--soft);
+outline: none;
+-webkit-appearance: none;
+border: 1px solid var(--border);
+}
+
+/* Thumb styling for webkit */
+.width-range::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+cursor: pointer;
+box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+transition: transform 0.2s ease;
+}
+
+.width-range::-webkit-slider-thumb:hover {
+transform: scale(1.2);
+}
+
+/* Thumb styling for Firefox (yes I always forget this initially) */
+.width-range::-moz-range-thumb {
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+cursor: pointer;
+border: none;
+box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+transition: transform 0.2s ease;
+}
+
+.width-range::-moz-range-thumb:hover {
+transform: scale(1.2);
+}
+
+/* preview area for width (kept simple) */
+.width-preview {
+height: 50px;
+width: 100%;
+border-radius: 10px;
+background: var(--soft);
+border: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* circle preview */
+.preview-circle {
+background: var(--prim);
+border-radius: 50%;
+transition: all 0.2s ease;
+}
+
+/* Color picker — I left the absolute input trick */
+.color-picker-wrapper {
+position: relative;
+width: 100%;
+height: 50px;
+}
+
+#colorPicker {
+position: absolute;
+width: 100%;
+height: 100%;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+opacity: 0;
+}
+
+.color-preview {
+width: 100%;
+height: 100%;
+border-radius: 10px;
+border: 2px solid var(--border);
+background: var(--prim);
+pointer-events: none;
+transition: transform 0.2s ease;
+box-shadow: var(--shadow-sm);
+}
+
+/* hover interaction using adjacent sibling selector — kept */
+#colorPicker:hover + .color-preview {
+transform: scale(1.05);
+box-shadow: var(--shadow);
+}
+
+/* toolbar footer */
+.toolbar-footer {
+margin-top: auto;
+padding-top: 12px;
+width: 100%;
+}
+
+/* small footer badge; note: I sometimes use .footer-badge--muted in other projects */
+.footer-badge {
+font-size: 11px;
+color: var(--muted);
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+padding: 8px;
+background: var(--soft);
+border-radius: 8px;
+font-weight: 500;
+}
+
+/* Canvas area & wrapper /
+/ I duplicated a few background declarations earlier by accident; harmless */
+.canvas-area {
+background: transparent;
+display: flex;
+align-items: stretch;
+}
+
+.canvas-wrap {
+position: relative;
+border-radius: 16px;
+overflow: hidden;
+box-shadow: var(--shadow-xl);
+background: white;
+display: flex;
+align-items: stretch;
+height: 100%;
+border: 1px solid var(--border);
+flex: 1;
+}
+
+/* HTML canvas element */
+#canvas {
+width: 100%;
+height: 100%;
+display: block;
+touch-action: none;
+background: white;
+cursor: crosshair;
+}
+
+/* Sidebar panels */
+.sidebar {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+/* generic panel */
+.panel {
+background: var(--panel);
+padding: 16px;
+border-radius: 16px;
+box-shadow: var(--shadow-lg);
+border: 1px solid var(--border);
+transition: transform 0.2s ease;
+}
+
+/* small hover lift, kept */
+.panel:hover {
+transform: translateY(-2px);
+}
+
+/* Panel header typography */
+.panel-header {
+margin-bottom: 14px;
+}
+
+.panel-header h3,
+.panel-header h4 {
+font-size: 14px;
+font-weight: 700;
+color: var(--prim);
+text-transform: uppercase;
+letter-spacing: 0.05em;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+/* accent color on icons in headers */
+.panel-header h3 svg,
+.panel-header h4 svg {
+color: var(--accent);
+}
+
+/* User list — scrollable */
+.users-list {
+list-style: none;
+padding: 0;
+margin: 0;
+display: flex;
+flex-direction: column;
+gap: 10px;
+max-height: 200px;
+overflow-y: auto;
+}
+
+/* each user item */
+.user-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 10px;
+background: var(--soft);
+border-radius: 10px;
+transition: all 0.2s ease;
+border: 1px solid transparent;
+}
+
+/* hover state nudges the item right a bit */
+.user-item:hover {
+background: white;
+border-color: var(--accent);
+transform: translateX(4px);
+}
+
+/* avatar style */
+.user-avatar {
+width: 40px;
+height: 40px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-weight: 700;
+font-size: 14px;
+box-shadow: var(--shadow-sm);
+flex-shrink: 0;
+}
+
+/* name */
+.user-name {
+font-weight: 600;
+font-size: 14px;
+color: var(--prim);
+}
+
+/* status badge (connected/disconnected) */
+.status-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 10px 14px;
+border-radius: 10px;
+font-size: 13px;
+font-weight: 600;
+margin-bottom: 12px;
+}
+
+/* disconnected styling */
+.status-badge.disconnected {
+background: var(--soft);
+color: var(--muted);
+}
+
+/* connected styling — I used explicit hex for contrast */
+.status-badge.connected {
+background: #d1fae5;
+color: #065f46;
+}
+
+/* small dot showing status color (currentColor is used) */
+.status-indicator {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: currentColor;
+}
+
+/* muted helper text */
+.muted {
+color: var(--muted);
+font-size: 13px;
+line-height: 1.6;
+}
+
+/* meta items on sidebar */
+.meta {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.meta-item {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 13px;
+color: var(--muted);
+padding: 8px;
+background: var(--soft);
+border-radius: 8px;
+}
+
+/* icon inside meta item */
+.meta-item svg {
+color: var(--accent);
+flex-shrink: 0;
+}
+
+.meta-item strong {
+color: var(--prim);
+font-weight: 600;
+}
+
+/* Remote cursors for collaborative editing — kept and left comments */
+.remote-cursor {
+position: absolute;
+transform: translate(-50%, -100%);
+pointer-events: none;
+z-index: 20;
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: all 0.1s ease;
+}
+
+/* name bubble shown above the cursor */
+.remote-bubble {
+padding: 6px 10px;
+border-radius: 8px;
+background: rgba(15, 23, 42, 0.9);
+backdrop-filter: blur(8px);
+color: white;
+font-size: 12px;
+font-weight: 600;
+margin-bottom: 8px;
+white-space: nowrap;
+box-shadow: var(--shadow);
+}
+
+/* dot representing the cursor */
+.remote-dot {
+width: 20px;
+height: 20px;
+border-radius: 8px;
+border: 3px solid white;
+box-shadow: var(--shadow-lg);
+}
+
+/* Modal (centered) */
+.modal {
+position: fixed;
+inset: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 80;
+animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* backdrop behind modal */
+.modal-backdrop {
+position: absolute;
+inset: 0;
+background: rgba(15, 23, 42, 0.6);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+}
+
+/* card inside modal */
+.modal-card {
+background: var(--panel);
+padding: 32px;
+border-radius: 20px;
+box-shadow: var(--shadow-xl);
+width: 400px;
+max-width: 92%;
+position: relative;
+z-index: 1;
+border: 1px solid var(--border);
+animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* modal icon circle */
+.modal-icon {
+width: 80px;
+height: 80px;
+margin: 0 auto 20px;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+border-radius: 20px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* headings inside modal */
+.modal-card h2 {
+margin: 0 0 8px 0;
+font-size: 24px;
+font-weight: 700;
+color: var(--prim);
+text-align: center;
+}
+
+/* subtitle text */
+.modal-subtitle {
+text-align: center;
+color: var(--muted);
+margin-bottom: 24px;
+font-size: 14px;
+}
+
+/* forms */
+.form-row {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.form-row label {
+font-size: 13px;
+font-weight: 600;
+color: var(--prim);
+text-transform: uppercase;
+letter-spacing: 0.05em;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.form-row label svg {
+color: var(--accent);
+}
+
+/* inputs: kept comfortable padding for touch targets */
+.form-row input {
+padding: 14px 16px;
+border-radius: 12px;
+border: 2px solid var(--border);
+background: white;
+font-size: 15px;
+font-family: inherit;
+transition: all 0.2s ease;
+color: var(--prim);
+}
+
+.form-row input:focus {
+outline: none;
+border-color: var(--accent);
+box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.form-row input::placeholder {
+color: var(--muted);
+}
+
+/* modal actions area & buttons */
+.modal-actions {
+display: flex;
+justify-content: center;
+margin-top: 24px;
+}
+
+.btn {
+padding: 14px 32px;
+border-radius: 12px;
+border: none;
+font-size: 15px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.2s ease;
+font-family: inherit;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+/* primary button — kept gradient */
+.btn.prim {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn.prim:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+}
+
+.btn.prim:active {
+transform: translateY(0);
+}
+
+.btn svg {
+width: 18px;
+height: 18px;
+}
+
+/* Toast notifications
+Note: I like the center-bottom placement; kept show/hide via .show class */
+.toast {
+position: fixed;
+left: 50%;
+transform: translateX(-50%) translateY(20px);
+bottom: 32px;
+background: rgba(15, 23, 42, 0.95);
+backdrop-filter: blur(12px);
+color: white;
+padding: 14px 20px;
+border-radius: 12px;
+opacity: 0;
+pointer-events: none;
+transition: all 0.3s ease;
+z-index: 60;
+display: flex;
+align-items: center;
+gap: 12px;
+box-shadow: var(--shadow-xl);
+border: 1px solid rgba(255, 255, 255, 0.1);
+font-weight: 500;
+}
+
+.toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+
+.toast-icon {
+flex-shrink: 0;
+color: var(--success);
+}
+
+/* =========================
+Responsive tweaks
+========================= */
+
+/* ~1200px */
+@media (max-width: 1200px) {
+.layout {
+grid-template-columns: 90px 1fr 260px;
+padding: 16px;
+}
+
+.tool {
+width: 66px;
+height: 66px;
+}
+}
+
+/* ~900px */
+@media (max-width: 900px) {
+.layout {
+grid-template-columns: 80px 1fr 220px;
+padding: 12px;
+gap: 12px;
+}
+
+.topbar {
+padding-left: 16px;
+padding-right: 16px;
+}
+
+.title {
+font-size: 16px;
+}
+
+.subtitle {
+font-size: 12px;
+}
+}
+
+/* mobile: stack layout */
+@media (max-width: 768px) {
+.layout {
+grid-template-columns: 1fr;
+grid-template-rows: auto 1fr auto;
+gap: 12px;
+height: calc(100vh - 92px);
+}
+
+.toolbar {
+flex-direction: row; /* I tend to make toolbar horizontal on small screens */
+height: auto;
+overflow-x: auto;
+padding: 12px;
+order: 1;
+}
+
+.tool-group {
+flex-direction: row;
+}
+
+.tool-group.settings {
+flex-direction: column;
+min-width: 200px;
+}
+
+/* On mobile, the separator becomes a vertical bar */
+.separator {
+width: 2px;
+height: auto;
+min-height: 60px;
+}
+
+.canvas-area {
+order: 2;
+min-height: 400px;
+}
+
+.sidebar {
+order: 3;
+}
+
+/* slightly smaller topbar, also consistent paddings */
+.topbar {
+height: 64px;
+}
+
+.brand {
+gap: 10px;
+}
+
+.logo {
+width: 40px;
+height: 40px;
+}
+
+.top-actions {
+gap: 6px;
+}
+
+.icon-btn {
+width: 42px;
+height: 42px;
+}
+
+.modal-card {
+padding: 24px;
+}
+}
+
